@@ -4,7 +4,7 @@ import MediaUploader from './components/VideoUploader';
 import ManualControls from './components/ManualControls';
 import ResultCard from './components/ResultCard';
 import { generateMusicPrompt } from './services/geminiService';
-import { Sparkles, Wand2, Sliders, Loader2, Music4, Key, Settings } from 'lucide-react';
+import { Sparkles, Wand2, Sliders, Loader2, Music4, Key, Settings, Trash2 } from 'lucide-react';
 
 const App: React.FC = () => {
   const [mediaFile, setMediaFile] = useState<File | null>(null);
@@ -31,6 +31,11 @@ const App: React.FC = () => {
   const handleSaveKey = (key: string) => {
     setUserApiKey(key);
     localStorage.setItem('gemini_api_key', key);
+  };
+
+  const handleDeleteKey = () => {
+    setUserApiKey('');
+    localStorage.removeItem('gemini_api_key');
   };
 
   const handleGenerate = async () => {
@@ -97,9 +102,19 @@ const App: React.FC = () => {
                   placeholder="AI Studio에서 발급받은 API Key를 입력하세요 (비워두면 기본값 사용)"
                   className="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-4 py-2 text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
                 />
+                {userApiKey && (
+                  <button 
+                    onClick={handleDeleteKey}
+                    title="API Key 삭제"
+                    className="px-3 py-2 bg-red-500/10 border border-red-500/50 hover:bg-red-500/20 rounded-lg text-sm text-red-400 transition-colors whitespace-nowrap flex items-center gap-2"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                    <span className="hidden sm:inline">삭제</span>
+                  </button>
+                )}
                 <button 
                    onClick={() => setShowSettings(false)}
-                   className="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-sm text-slate-300 transition-colors"
+                   className="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-sm text-slate-300 transition-colors whitespace-nowrap"
                 >
                   닫기
                 </button>
