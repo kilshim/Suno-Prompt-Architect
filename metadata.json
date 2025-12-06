@@ -1,0 +1,5 @@
+{
+  "name": "Suno Prompt Architect",
+  "description": "Generate perfect background music prompts for Suno AI by analyzing your video content. Features automatic analysis and manual control modes.",
+  "requestFramePermissions": []
+}
