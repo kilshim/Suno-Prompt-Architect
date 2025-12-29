@@ -1,10 +1,11 @@
+
 import React, { useState, useEffect } from 'react';
 import { GenerationMode, ManualOptions, GeneratedResult } from './types';
 import MediaUploader from './components/VideoUploader';
 import ManualControls from './components/ManualControls';
 import ResultCard from './components/ResultCard';
 import { generateMusicPrompt } from './services/geminiService';
-import { Sparkles, Wand2, Sliders, Loader2, Music4, Key, Settings, Trash2 } from 'lucide-react';
+import { Sparkles, Wand2, Sliders, Loader2, Music4, Key, Settings, Trash2, ExternalLink } from 'lucide-react';
 
 const App: React.FC = () => {
   const [mediaFile, setMediaFile] = useState<File | null>(null);
@@ -57,7 +58,7 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0f172a] text-slate-200 pb-20 font-sans">
+    <div className="min-h-screen bg-[#0f172a] text-slate-200 pb-10 font-sans flex flex-col">
       
       {/* Header */}
       <header className="border-b border-slate-800 bg-[#0f172a]/80 backdrop-blur-md sticky top-0 z-50">
@@ -127,7 +128,7 @@ const App: React.FC = () => {
         )}
       </header>
 
-      <main className="max-w-5xl mx-auto px-4 md:px-6 py-10 space-y-10">
+      <main className="max-w-5xl mx-auto px-4 md:px-6 py-10 space-y-10 flex-1 w-full">
         
         {/* Intro */}
         <div className="text-center space-y-4 max-w-2xl mx-auto animate-fadeUp">
@@ -234,6 +235,22 @@ const App: React.FC = () => {
         )}
 
       </main>
+
+      {/* Footer */}
+      <footer className="w-full py-8 border-t border-slate-800/50 mt-10">
+        <div className="max-w-5xl mx-auto px-4 flex flex-col items-center gap-2">
+          <p className="text-slate-500 text-sm">© 2025 Suno Architect</p>
+          <a 
+            href="https://xn--design-hl6wo12cquiba7767a.com/" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="text-slate-400 hover:text-blue-400 transition-colors text-sm flex items-center gap-1.5 group"
+          >
+            <span>떨림과울림Design.com</span>
+            <ExternalLink className="w-3.5 h-3.5 opacity-50 group-hover:opacity-100" />
+          </a>
+        </div>
+      </footer>
     </div>
   );
 };
